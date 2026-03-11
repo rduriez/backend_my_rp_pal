@@ -1,0 +1,28 @@
+### Register
+POST http://localhost:9000/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "Michel",
+  "lastName": "Michel",
+  "pseudo": "Michel",
+  "mail": "michel@gmail.com",
+  "password": "test12345"
+}
+
+### Login
+POST http://localhost:9000/auth/login
+Content-Type: application/json
+
+{
+  "mail": "michel@gmail.com",
+  "password": "test12345"
+}
+
+> {%
+    client.global.set("token", response.body.access_token);
+%}
+
+### GET users (avec token)
+GET http://localhost:9000/users
+Authorization: Bearer {{token}}

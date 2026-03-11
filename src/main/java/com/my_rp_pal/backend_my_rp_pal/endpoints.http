@@ -1,0 +1,442 @@
+### ─────────────────────────────────────────
+### AUTH
+### ─────────────────────────────────────────
+
+### 1. Register
+POST http://localhost:9000/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "Rénato",
+  "lastName": "DURIEZ",
+  "pseudo": "Lyvandra",
+  "mail": "renato.duriez@gmail.com",
+  "password": "Hitora59+"
+}
+
+### 2. Login
+POST http://localhost:9000/auth/login
+Content-Type: application/json
+
+{
+  "mail": "renato.duriez@gmail.com",
+  "password": "Hitora59+"
+}
+
+> {%
+    client.global.set("access_token", response.body.access_token);
+    client.global.set("refresh_token", response.body.refresh_token);
+%}
+
+### 3. Refresh token
+POST http://localhost:9000/auth/refresh
+Content-Type: application/json
+
+{
+  "refresh_token": "{{refresh_token}}"
+}
+
+> {%
+    client.global.set("access_token", response.body.access_token);
+%}
+
+### ─────────────────────────────────────────
+### USERS
+### ─────────────────────────────────────────
+
+### 4. GET tous les utilisateurs
+GET http://localhost:9000/users
+Authorization: Bearer {{access_token}}
+
+### 5. GET un utilisateur par id
+GET http://localhost:9000/users/4
+Authorization: Bearer {{access_token}}
+
+### 6. PUT mettre à jour un utilisateur
+PUT http://localhost:9000/users/4
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "firstName": "Rénato",
+  "lastName": "Durier",
+  "pseudo": "Lyvandra_updated",
+  "mail": "renato.duriez@gmail.com",
+  "password": "Hitora59+"
+}
+
+### 7. DELETE supprimer un utilisateur
+DELETE http://localhost:9000/users/3
+Authorization: Bearer {{access_token}}
+
+### ─────────────────────────────────────────
+### SYSTEMS
+### ─────────────────────────────────────────
+
+### 8. GET tous les systèmes
+GET http://localhost:9000/systems
+Authorization: Bearer {{access_token}}
+
+### 9. GET un système par id
+GET http://localhost:9000/systems/1
+Authorization: Bearer {{access_token}}
+
+### 10. POST créer un système
+POST http://localhost:9000/systems
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "name": "Donjons & Dragons",
+  "description": "Le système de jeu de rôle le plus populaire au monde",
+  "version": "5e"
+}
+
+> {%
+    var id = response.body.id;
+    if (id) {
+        client.global.set("system_id", id);
+    }
+%}
+
+### 11. PUT mettre à jour un système
+PUT http://localhost:9000/systems/2
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "name": "Fantasy Age",
+  "version": "2e"
+}
+
+### 12. DELETE supprimer un système
+DELETE http://localhost:9000/systems/2
+Authorization: Bearer {{access_token}}
+
+### ─────────────────────────────────────────
+### RULES
+### ─────────────────────────────────────────
+
+### 13. GET toutes les règles
+GET http://localhost:9000/rules
+Authorization: Bearer {{access_token}}
+
+### 14. GET une règle par id
+GET http://localhost:9000/rules/1
+Authorization: Bearer {{access_token}}
+
+### 15. POST créer une règle
+POST http://localhost:9000/rules
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "title": "Jet de sauvegarde",
+  "content": "Un jet de sauvegarde représente une tentative de résister à un sort, un piège, un poison...",
+  "category": "Combat",
+  "game_system": { "id": 1 }
+}
+
+### 16. PUT mettre à jour une règle
+PUT http://localhost:9000/rules/1
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "category": "Magie"
+}
+
+### 17. DELETE supprimer une règle
+DELETE http://localhost:9000/rules/2
+Authorization: Bearer {{access_token}}
+
+### ─────────────────────────────────────────
+### SPELLS
+### ─────────────────────────────────────────
+
+### 18. GET tous les sorts
+GET http://localhost:9000/spells
+Authorization: Bearer {{access_token}}
+
+### 19. GET un sort par id
+GET http://localhost:9000/spells/1
+Authorization: Bearer {{access_token}}
+
+### 20. POST créer un sort
+POST http://localhost:9000/spells
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "name": "Boule de feu",
+  "description": "Un éclair de flamme jaillit de votre doigt...",
+  "level": "3",
+  "school": "Évocation",
+  "castingTime": "1 action",
+  "range": "45 mètres",
+  "duration": "Instantanée",
+  "game_system": { "id": 1 }
+}
+
+### 21. PUT mettre à jour un sort
+PUT http://localhost:9000/spells/1
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "level": "4"
+}
+
+### 22. DELETE supprimer un sort
+DELETE http://localhost:9000/spells/2
+Authorization: Bearer {{access_token}}
+
+### ─────────────────────────────────────────
+### ITEMS
+### ─────────────────────────────────────────
+
+### 23. GET tous les objets
+GET http://localhost:9000/items
+Authorization: Bearer {{access_token}}
+
+### 24. GET un objet par id
+GET http://localhost:9000/items/1
+Authorization: Bearer {{access_token}}
+
+### 25. POST créer un objet
+POST http://localhost:9000/items
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "name": "Épée longue",
+  "description": "Une épée à deux tranchants.",
+  "type": "Arme",
+  "rarity": "Commun",
+  "game_system": { "id": 1 }
+}
+
+### 26. PUT mettre à jour un objet
+PUT http://localhost:9000/items/1
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "rarity": "Peu commun"
+}
+
+### 27. DELETE supprimer un objet
+DELETE http://localhost:9000/items/2
+Authorization: Bearer {{access_token}}
+
+### ─────────────────────────────────────────
+### MONSTERS
+### ─────────────────────────────────────────
+
+### 28. GET tous les monstres
+GET http://localhost:9000/monsters
+Authorization: Bearer {{access_token}}
+
+### 29. GET un monstre par id
+GET http://localhost:9000/monsters/1
+Authorization: Bearer {{access_token}}
+
+### 30. POST créer un monstre
+POST http://localhost:9000/monsters
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "name": "Gobelin",
+  "description": "Petit humanoïde malveillant.",
+  "hitPoints": 7,
+  "armorClass": 15,
+  "challengeRating": "1/4",
+  "system": {
+    "description": "Le système de jeu de rôle le plus populaire au monde",
+    "id": 2,
+    "name": "Donjons & Dragons",
+    "version": "5e"
+  }
+}
+
+### 31. PUT mettre à jour un monstre
+PUT http://localhost:9000/monsters/1
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "hitPoints": 10
+}
+
+### 32. DELETE supprimer un monstre
+DELETE http://localhost:9000/monsters/1
+Authorization: Bearer {{access_token}}
+
+### ─────────────────────────────────────────
+### NPCS
+### ─────────────────────────────────────────
+
+### 33. GET tous les PNJs
+GET http://localhost:9000/npcs
+Authorization: Bearer {{access_token}}
+
+### 34. GET un PNJ par id
+GET http://localhost:9000/npcs/1
+Authorization: Bearer {{access_token}}
+
+### 35. POST créer un PNJ
+POST http://localhost:9000/npcs
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "name": "Aubergiste",
+  "description": "Un vieil homme sympathique tenant une taverne.",
+  "role": "Marchand",
+  "game_system": { "id": 1 }
+}
+
+### 36. PUT mettre à jour un PNJ
+PUT http://localhost:9000/npcs/1
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "role": "Informateur"
+}
+
+### 37. DELETE supprimer un PNJ
+DELETE http://localhost:9000/npcs/1
+Authorization: Bearer {{access_token}}
+
+### ─────────────────────────────────────────
+### CAMPAIGNS
+### ─────────────────────────────────────────
+
+### 38. GET toutes les campagnes
+GET http://localhost:9000/campaigns
+Authorization: Bearer {{access_token}}
+
+### 39. GET une campagne par id
+GET http://localhost:9000/campaigns/1
+Authorization: Bearer {{access_token}}
+
+### 40. POST créer une campagne
+POST http://localhost:9000/campaigns
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "name": "La Mine Perdue de Phandelver",
+  "description": "Une aventure pour débutants dans le monde de D&D.",
+  "status": "active",
+  "game_system": { "id": 1 },
+  "owner": { "id": 1 }
+}
+
+> {%
+    var id = response.body.id;
+    if (id) {
+        client.global.set("campaign_id", id);
+    }
+%}
+
+### 41. PUT mettre à jour une campagne
+PUT http://localhost:9000/campaigns/1
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "status": "terminée"
+}
+
+### 42. DELETE supprimer une campagne
+DELETE http://localhost:9000/campaigns/2
+Authorization: Bearer {{access_token}}
+
+### ─────────────────────────────────────────
+### CAMPAIGN USERS
+### ─────────────────────────────────────────
+
+### 43. GET tous les membres
+GET http://localhost:9000/campaign-users
+Authorization: Bearer {{access_token}}
+
+### 44. GET un membre par id
+GET http://localhost:9000/campaign-users/1
+Authorization: Bearer {{access_token}}
+
+### 45. GET membres d'une campagne
+GET http://localhost:9000/campaign-users/campaign/1
+Authorization: Bearer {{access_token}}
+
+### 46. GET campagnes d'un utilisateur
+GET http://localhost:9000/campaign-users/user/1
+Authorization: Bearer {{access_token}}
+
+### 47. POST ajouter un membre à une campagne
+POST http://localhost:9000/campaign-users
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "campaign": { "id": 1 },
+  "user": { "id": 1 },
+  "role": "game_master"
+}
+
+### 48. PUT mettre à jour le rôle d'un membre
+PUT http://localhost:9000/campaign-users/1
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "role": "player"
+}
+
+### 49. DELETE retirer un membre d'une campagne
+DELETE http://localhost:9000/campaign-users/2
+Authorization: Bearer {{access_token}}
+
+### ─────────────────────────────────────────
+### CHARACTERS
+### ─────────────────────────────────────────
+
+### 50. GET tous les personnages
+GET http://localhost:9000/characters
+Authorization: Bearer {{access_token}}
+
+### 51. GET un personnage par id
+GET http://localhost:9000/characters/1
+Authorization: Bearer {{access_token}}
+
+### 52. POST créer un personnage
+POST http://localhost:9000/characters
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "name": "Thorin Bouclier-de-Chêne",
+  "race": "Nain",
+  "characterClass": "Guerrier",
+  "level": 1,
+  "stats": "{\"force\": 16, \"dextérité\": 10, \"constitution\": 15, \"intelligence\": 8, \"sagesse\": 12, \"charisme\": 9}",
+  "campaign": { "id": 1 },
+  "user": { "id": 1 },
+  "game_system": { "id": 1 }
+}
+
+### 53. PUT mettre à jour un personnage
+PUT http://localhost:9000/characters/1
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "level": 2
+}
+
+### 54. DELETE supprimer un personnage
+DELETE http://localhost:9000/characters/2
+Authorization: Bearer {{access_token}}
+
