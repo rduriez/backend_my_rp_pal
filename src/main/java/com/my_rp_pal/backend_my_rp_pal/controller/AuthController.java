@@ -16,15 +16,12 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
 @Tag(name = "Authentification", description = "Inscription, connexion et gestion des tokens")
-@SecurityRequirements // ← indique à Swagger que ces routes ne nécessitent pas de token
+@SecurityRequirements
 @RestController
 @RequestMapping("/auth")
 public class AuthController {
