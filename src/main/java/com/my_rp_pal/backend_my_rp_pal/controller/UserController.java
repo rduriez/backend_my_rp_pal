@@ -100,4 +100,18 @@ public class UserController {
                 .orElseThrow(() -> new ResourceNotFoundException("Utilisateur introuvable"));
         userService.deleteUser(id);
     }
+
+    @Operation(summary = "Récupérer l'utilisateur connecté")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Utilisateur connecté retourné"),
+            @ApiResponse(responseCode = "401", description = "Non authentifié"),
+            @ApiResponse(responseCode = "404", description = "Utilisateur introuvable")
+    })
+    @GetMapping("/me")
+    public UserDto getMe(@AuthenticationPrincipal UserDetails userDetails) {
+        return userMapper.toDto(
+                userService.getUserByMail(userDetails.getUsername())
+                        .orElseThrow(() -> new ResourceNotFoundException("Utilisateur introuvable"))
+        );
+    }
 }

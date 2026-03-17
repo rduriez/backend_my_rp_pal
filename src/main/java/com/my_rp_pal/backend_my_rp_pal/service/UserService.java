@@ -30,4 +30,8 @@ public class UserService {
     public User saveUser(User user) {
         return userRepository.save(user);
     }
+
+    public Optional<User> getUserByMail(String mail) {
+        return userRepository.findByMail(mail);
+    }
 }
